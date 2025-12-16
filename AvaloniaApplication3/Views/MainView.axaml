@@ -1,0 +1,48 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:AvaloniaApplication3.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="AvaloniaApplication3.Views.MainView"
+             x:DataType="vm:MainViewModel">
+  <Design.DataContext>
+    <!-- This only sets the DataContext for the previewer in an IDE,
+         to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
+    <vm:MainViewModel />
+  </Design.DataContext>
+
+  <Grid>
+	<Grid.RowDefinitions>
+		<RowDefinition/>
+		<RowDefinition/>
+		<RowDefinition/>
+		<RowDefinition/>
+		<RowDefinition/>
+		<RowDefinition/>
+    </Grid.RowDefinitions>
+    <Grid.ColumnDefinitions>
+        <ColumnDefinition/>
+        <ColumnDefinition/>
+        <ColumnDefinition/>
+    </Grid.ColumnDefinitions>
+
+    <Label Grid.Row="0" Grid.Column="0" Content="Név:" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+    <TextBox Text="{Binding NameInput}" Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="2" Width="300" VerticalAlignment="Center" HorizontalAlignment="Left"/>
+  
+    <Label Grid.Row="1" Grid.Column="0" Content="Email:" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+    <TextBox Text="{Binding EmailInput}" Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" Width="300" VerticalAlignment="Center" HorizontalAlignment="Left"/>
+
+    <Label Grid.Row="2" Grid.Column="0" Content="Kor:" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+    <TextBox Text="{Binding AgeInput}" Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" Width="300" VerticalAlignment="Center" HorizontalAlignment="Left"/>
+
+    <Label Grid.Row="3" Grid.Column="0" Content="Nem:" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+    <TextBox Text="{Binding GenderInput}" Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="2" Width="300" VerticalAlignment="Center" HorizontalAlignment="Left"/>
+
+    <Label Grid.Row="4" Grid.Column="0" Content="Kedvenc szín:" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+    <TextBox Text="{Binding FavouriteColorInput}" Grid.Row="4" Grid.Column="1" Grid.ColumnSpan="2" Width="300" VerticalAlignment="Center" HorizontalAlignment="Left"/>
+
+    <Button Command="{Binding SaveCommand}" Content="Save" Grid.Row="5" Grid.Column="0" HorizontalAlignment="Center"/>
+    <Button Command="{Binding LoadCommand}" Content="Load" Grid.Row="5" Grid.Column="2" HorizontalAlignment="Center"/>
+  </Grid>
+</UserControl>
